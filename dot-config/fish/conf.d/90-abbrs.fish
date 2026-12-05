@@ -21,5 +21,6 @@ abbr -a gd git diff
 # CP
 alias mygpp="g++ -std=c++23 -Wall -Wextra -fsanitize=address,undefined -g"
 abbr -a --position anywhere --command ./a.out I "< input.txt"
-abbr pp "pbpaste |"
+abbr pa "pbpaste | ./a.out"
 abbr pi "pbpaste > input.txt"
+abbr ai "./a.out < input.txt"
