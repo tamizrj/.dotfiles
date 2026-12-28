@@ -1,0 +1,16 @@
+#!/bin/dash
+# should be POSIX standard (compatible with bash and zsh)
+# not to be run interactively
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+PATH="$PATH:/opt/gradle/gradle-8.8/bin"
+PATH="$PATH:/opt/homebrew/opt/openjdk@17/bin"
+PATH="$PATH:/Users/tamizrj/.opencode/bin"
+PATH="$PATH:/Users/tamizrj/.cargo/bin"
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/openjdk-17.jdk/Contents/Home
+
+# fnm
+FNM_PATH="/opt/homebrew/opt/fnm/bin"
+if [ -d "$FNM_PATH" ]; then
+  eval "$(fnm env --shell bash)"
+fi

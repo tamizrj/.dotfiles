@@ -15,10 +15,8 @@ stow common mac                   # or stow common mint
 - add homebrew bash (or fish) to `/etc/shells` and `chsh -s <path>`
   - on macOS, ensure `~/.bash_profile` sources `~/.bashrc` if using bash
 - restore or generate `~/.ssh/id_ed25519` (`chmod 600`), add `.pub` to GitHub & CSE GitLab
-- create `~/.config/git/.global_gitignore` (e.g. `.DS_Store`)
-- create `~/.localrc` if needed for machine-local env vars (e.g. `JAVA_HOME`)
 - install node via `fnm`: `fnm install --lts`
-- sign in / sync: Bitwarden, Vivaldi, Google Drive, `gh auth login`
+- sign in / sync: Bitwarden, Vivaldi, Google Drive
 - macOS only:
   - grant Karabiner-Elements *Input Monitoring* / driver permissions in System Settings
   - install non-Brewfile apps (App Store / manual: Safari extensions, MATLAB, Steam, etc.)

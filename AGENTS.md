@@ -18,7 +18,7 @@ Personal dotfiles for `tamizrj`, applied to `$HOME` with GNU Stow using three pa
   - **dot-config/fish/** — interactive shell: `conf.d/00-path-shared.fish`, `10-fnm.fish`, `90-abbrs.fish` (shared aliases + git/CP abbrs), `config.fish`, `functions/` (prompt).
   - **dot-bashrc** — self-contained: aliases, `mygpp`, sources machine-local `~/.localrc` if present; `pbcopy`/`pbpaste` aliases use `xclip`.
   - **dot-ssh/config** — ssh host aliases (`Host cse`, …); live at `~/.ssh/config`.
-  - **dot-config/git/** — `config` plus `config-uni` (pulled by `includeIf "gitdir/i:**/uni/**"`, uni credentials). `core.excludesfile` points at `~/.config/git/.global_gitignore`, which is machine-local and **not** tracked here.
+  - **dot-config/git/** — `config`, `config-uni` (pulled by `includeIf "gitdir/i:**/uni/**"`, uni credentials), and `dot-global_gitignore` (stowed to `~/.config/git/.global_gitignore`).
   - **dot-config/ghostty/** — terminal config; its `command` probes fish at `/opt/homebrew`, `/home/linuxbrew`, `/usr/bin`, then PATH, so it works on both macOS and Linux.
   - **dot-editorconfig / dot-clang-format** — formatting defaults stowed to `~/.editorconfig` / `~/.clang-format` (nvim does not create these links itself).
   - **dot-local/bin/nvim-block** — editor wrapper script.
