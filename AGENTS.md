@@ -1,25 +1,35 @@
 # AGENTS.md
 
-Personal dotfiles for `tamizrj`, applied to `$HOME` with GNU Stow. The repo root is the stow directory, and live files under `~` are symlinks pointing back into it (`~/.bashrc -> .dotfiles/dot-bashrc`). **Edit files in the repo, never the symlinked live files** — this includes `~/.ssh/config` (→ `dot-ssh/config`) and `~/Brewfile`.
+Personal dotfiles for `tamizrj`, applied to `$HOME` with GNU Stow using three packages: `common`, `mac`, and `mint`. The live files under `~` are symlinks pointing back into `~/.dotfiles/<pkg>/...` (`~/.bashrc -> .dotfiles/common/dot-bashrc`). **Edit files in the repo, never the symlinked live files** — this includes `~/.ssh/config` (→ `common/dot-ssh/config`).
 
 ## Apply / verify
 
-- Apply to `$HOME`: `cd ~/.dotfiles && stow .` (idempotent). After adding/renaming/deleting files, re-run it (`stow -R .`) or the new files won't be live.
-- `.stowrc` supplies `--no-folding --dotfiles --verbose`: `dot-foo` → `~/.foo`, `dot-config/x` → `~/.config/x`. `.stow-local-ignore` excludes `README*`/`LICENSE*`/`AGENTS.md`/`.git`/`.DS_Store`/stow files **and `Brewfile`** — `~/Brewfile` is a pre-ignore leftover symlink, not stow-managed. Fresh setup: `brew bundle --file ~/.dotfiles/Brewfile`, then `stow .`.
+- Apply to `$HOME`: `cd ~/.dotfiles && stow common mac` on macOS, or `stow common mint` on Linux Mint (idempotent). After adding/renaming/deleting files, re-run with `-R` (`stow -R common mac`).
+- `.stowrc` supplies `--no-folding --dotfiles --verbose`: `dot-foo` → `~/.foo`, `dot-config/x` → `~/.config/x`. `mac/.stow-local-ignore` and `mint/.stow-local-ignore` exclude `Brewfile` and `.DS_Store` so they aren't stowed into `~`.
+- Brewfiles: common formulae live in root `Brewfile`; OS-specific packages live in `mac/Brewfile` and `mint/Brewfile`. Fresh setup: `brew bundle --file Brewfile && brew bundle --file mac/Brewfile` (or `mint/Brewfile`), then `stow common mac` (or `mint`).
 - Syntax-check fish files: `fish --no-execute <file>` (silent = OK).
 - No CI, linters, or git hooks — verification is manual.
 - Commit style (consistent across history): lowercase conventional-ish with tool scope — `update(fish): ...`, `feat(nvim): ...`, `fix(fish): ...`, `chore:`, `refactor:`, `add:`.
 
 ## Layout
 
-- **dot-config/nvim/** — self-contained config with its own `AGENTS.md` (plugin system, conventions, verification). Follow that file for nvim work.
-- **dot-config/fish/** — the interactive shell: `conf.d/abbrs.fish` (aliases + git abbrs), `config.fish` (sets `SHELL`/`EDITOR`; the `fish_transient_prompt` line is present but commented out), `functions/` (prompt).
-- **dot-bashrc** — self-contained: aliases, `mygpp`, sources machine-local `~/.localrc` if present; `pbcopy`/`pbpaste` aliases use `xclip`.
-- **dot-ssh/config** — ssh host aliases (`Host cse`, …); live at `~/.ssh/config`.
-- **dot-config/git/** — `config` plus `config-uni` (pulled by `includeIf "gitdir/i:**/uni/**"`, uni credentials). `core.excludesfile` points at `~/.config/git/.global_gitignore`, which is machine-local and **not** tracked here.
-- **dot-config/ghostty/** — terminal config; its `command` probes fish at `/opt/homebrew`, `/home/linuxbrew`, `/usr/bin`, then PATH, so it works on both macOS and Linux.
-- **dot-editorconfig / dot-clang-format** — formatting defaults stowed to `~/.editorconfig` / `~/.clang-format` (nvim does not create these links itself).
-- **Brewfile** — source of truth for installed tools (stow, fish, neovim, ripgrep, fd, fzf).
+- **common/** — cross-platform configs stowed on every OS:
+  - **dot-config/nvim/** — self-contained config with its own `AGENTS.md` (plugin system, conventions, verification). Follow that file for nvim work.
+  - **dot-config/fish/** — interactive shell: `conf.d/00-path-shared.fish`, `10-fnm.fish`, `90-abbrs.fish` (shared aliases + git/CP abbrs), `config.fish`, `functions/` (prompt).
+  - **dot-bashrc** — self-contained: aliases, `mygpp`, sources machine-local `~/.localrc` if present; `pbcopy`/`pbpaste` aliases use `xclip`.
+  - **dot-ssh/config** — ssh host aliases (`Host cse`, …); live at `~/.ssh/config`.
+  - **dot-config/git/** — `config` plus `config-uni` (pulled by `includeIf "gitdir/i:**/uni/**"`, uni credentials). `core.excludesfile` points at `~/.config/git/.global_gitignore`, which is machine-local and **not** tracked here.
+  - **dot-config/ghostty/** — terminal config; its `command` probes fish at `/opt/homebrew`, `/home/linuxbrew`, `/usr/bin`, then PATH, so it works on both macOS and Linux.
+  - **dot-editorconfig / dot-clang-format** — formatting defaults stowed to `~/.editorconfig` / `~/.clang-format` (nvim does not create these links itself).
+  - **dot-local/bin/nvim-block** — editor wrapper script.
+- **mac/** — macOS-only configs and casks:
+  - **Brewfile** — macOS GUI casks (ignored by stow via `mac/.stow-local-ignore`).
+  - **dot-config/fish/conf.d/95-abbrs-os.fish** — macOS `mygpp` (no ASan) and `pbpaste` abbrs.
+  - **dot-config/karabiner/** — `karabiner.json` and `assets/complex_modifications/`.
+- **mint/** — Linux Mint-only configs and packages:
+  - **Brewfile** — Linux Mint Homebrew formulae (ignored by stow via `mint/.stow-local-ignore`).
+  - **dot-config/fish/conf.d/95-abbrs-os.fish** — Linux `mygpp` (with ASan) and `wl-paste`/`xclip` abbrs.
+- **Brewfile** — common CLI formulae (stow, fish, neovim, ripgrep, fd, fzf, fnm).
 - **README.md roadmap** — the only remaining TODO is the `dotsync` fish function (git pull, ff-only / abort on merge).
 
 ## Fish right prompt (async)
