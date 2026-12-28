@@ -19,7 +19,7 @@ abbr -a gr git restore
 abbr -a gd git diff
 
 # CP
-alias mygpp="g++ -std=c++23 -Wall -Wextra -fsanitize=address,undefined -g"
+alias mygpp="g++ -std=c++23 -Wall -Wextra -fsanitize=undefined -g"
 abbr -a --position anywhere --command ./a.out I "< input.txt"
 abbr pa "pbpaste | ./a.out"
 abbr pi "pbpaste > input.txt"
