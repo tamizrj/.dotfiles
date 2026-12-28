@@ -19,8 +19,20 @@ abbr -a gr git restore
 abbr -a gd git diff
 
 # CP
-alias mygpp="g++ -std=c++23 -Wall -Wextra -fsanitize=undefined -g"
+if test (uname) = Darwin
+    # ASan is currently buggy on macOS
+    alias mygpp="g++ -std=c++23 -Wall -Wextra -fsanitize=undefined -g"
+    abbr pa "pbpaste | ./a.out"
+    abbr pi "pbpaste > input.txt"
+else
+    alias mygpp="g++ -std=c++23 -Wall -Wextra -fsanitize=address,undefined -g"
+    if type -q wl-paste
+        abbr pa "wl-paste | ./a.out"
+        abbr pi "wl-paste > input.txt"
+    else if type -q xclip
+        abbr pa "xclip -selection clipboard -o | ./a.out"
+        abbr pi "xclip -selection clipboard -o > input.txt"
+    end
+end
 abbr -a --position anywhere --command ./a.out I "< input.txt"
-abbr pa "pbpaste | ./a.out"
-abbr pi "pbpaste > input.txt"
 abbr ai "./a.out < input.txt"
